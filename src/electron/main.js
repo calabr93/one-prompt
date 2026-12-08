@@ -285,6 +285,21 @@ app.whenReady().then(() => {
         if (params.selectionText && params.isEditable && menuItems.length > 2) {
           menuItems.splice(2, 0, { type: 'separator' });
         }
+        // Look up the selected text, as browsers do: the macOS dictionary
+        // pop-up on Mac; elsewhere Electron has no dictionary, so a Google search
+        const lookUpText = params.selectionText.trim().replace(/\s+/g, ' ');
+        if (lookUpText) {
+          const shown = lookUpText.length > 30 ? `${lookUpText.slice(0, 30)}…` : lookUpText;
+          const lookUpItem = process.platform === 'darwin'
+            ? { label: `Look Up “${shown}”`, click: () => contents.showDefinitionForSelection() }
+            : {
+                label: `Search Google for “${shown}”`,
+                click: () => shell.openExternal(
+                  `https://www.google.com/search?q=${encodeURIComponent(lookUpText.slice(0, 200))}`
+                )
+              };
+          menuItems.unshift(lookUpItem, { type: 'separator' });
+        }
         const menu = Menu.buildFromTemplate(menuItems);
         menu.popup();
       }
