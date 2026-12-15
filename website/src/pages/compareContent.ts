@@ -1,7 +1,7 @@
 // Text of the comparison article in every language, with the prices of one reference country per
 // language: en United States, it Italy, es Spain, fr France, de Germany, pt Brazil, tr Turkey.
 //
-// Where the prices come from (all official, read on 20 November 2026):
+// Where the prices come from (all official, read on 15 December 2026):
 // - ChatGPT: chatgpt.com/pricing, which shows the visitor's country; the same data for any country is
 //   at https://chatgpt.com/backend-anon/checkout_pricing_config/configs/<COUNTRY> (EUR prices include
 //   VAT; Turkey is billed in USD).
@@ -14,7 +14,7 @@
 // something changed, rewrites the sentences, the dates and comparePrices.json by itself, in one commit.
 import type { Lang } from '../routes';
 
-export const COMPARE_UPDATED = '2026-11-20';
+export const COMPARE_UPDATED = '2026-12-15';
 
 export interface CompareContent {
   metaTitle: string;
@@ -76,7 +76,7 @@ const en: CompareContent = {
     'Prices, limits and features of Claude Pro, ChatGPT Plus and Google AI Pro side by side, checked on the official pages, and how to pick the right one for writing, coding and research.',
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: which AI subscription?',
   checked:
-    'US prices and features checked on the official pages on 20 November 2026. Plans change often: the sources are at the bottom of the page.',
+    'US prices and features checked on the official pages on 15 December 2026. Plans change often: the sources are at the bottom of the page.',
   lead:
     'The three plans cost almost the same: $20 a month for ChatGPT Plus and Claude Pro, $19.99 for Google AI Pro (the Gemini plan). What changes is what comes with the price: image and video generation, coding tools, storage and how the usage limits work. Here is what each one includes, and how to find out which one answers *your* questions best before you pay.',
   glanceTitle: 'At a glance',
@@ -100,9 +100,9 @@ const en: CompareContent = {
     {
       label: 'Models',
       values: [
-        'GPT-6 reasoning models (GPT-6.1 Sol, GPT-6 Astra…) and GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable only with paid credits)',
-        'Gemini 4 Neon and Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen and Gemini 4 Carbon',
       ],
     },
     {
@@ -138,7 +138,7 @@ const en: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: the widest set of tools',
-      text: "Plus gives access to OpenAI's GPT-6 reasoning models, image creation, deep research, Codex for coding (on the web, in the terminal, in your IDE and on iOS), custom GPTs, projects, scheduled tasks and voice with video. Everyday chats are unlimited within fair use, while Codex and agent work are measured over five-hour windows. There is no yearly discount, and the cheaper ChatGPT Go ($8) may show ads.",
+      text: "Plus gives access to OpenAI's GPT-6.3, image creation, deep research, Codex for coding (on the web, in the terminal, in your IDE and on iOS), custom GPTs, projects, scheduled tasks and voice with video. Everyday chats are unlimited within fair use, while Codex and agent work are measured over five-hour windows. There is no yearly discount, and the cheaper ChatGPT Go ($8) may show ads.",
     },
     {
       title: 'Claude Pro: long documents and code',
@@ -199,7 +199,7 @@ const it: CompareContent = {
     'Prezzi in euro, limiti e funzioni di Claude Pro, ChatGPT Plus e Google AI Pro a confronto, verificati sulle pagine ufficiali, e come scegliere quello giusto per scrivere, programmare e fare ricerche.',
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: quale abbonamento AI scegliere?',
   checked:
-    "Prezzi per l'Italia e funzioni verificati sulle pagine ufficiali il 20 novembre 2026. I piani cambiano spesso: le fonti sono in fondo alla pagina.",
+    "Prezzi per l'Italia e funzioni verificati sulle pagine ufficiali il 15 dicembre 2026. I piani cambiano spesso: le fonti sono in fondo alla pagina.",
   lead:
     "I tre piani costano quasi uguale: 23 € al mese ChatGPT Plus, 21,99 € Google AI Pro (il piano di Gemini) e 18 € più IVA Claude Pro, cioè 21,96 € con l'IVA al 22%. Cambia quello che è compreso nel prezzo: generazione di immagini e video, strumenti per programmare, spazio di archiviazione e come funzionano i limiti di utilizzo. Ecco cosa include ciascuno, e come capire quale risponde meglio alle *tue* domande prima di pagare.",
   glanceTitle: 'In sintesi',
@@ -226,9 +226,9 @@ const it: CompareContent = {
     {
       label: 'Modelli',
       values: [
-        'Modelli di ragionamento GPT-6 (GPT-6.1 Sol, GPT-6 Astra…) e GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable solo con crediti a pagamento)',
-        'Gemini 4 Neon e Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen e Gemini 4 Carbon',
       ],
     },
     {
@@ -263,7 +263,7 @@ const it: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: gli strumenti più vari',
-      text: "Plus dà accesso ai modelli di ragionamento GPT-6 di OpenAI, alla creazione di immagini, alla ricerca approfondita, a Codex per programmare (sul web, nel terminale, nell'IDE e su iOS), ai GPT personalizzati, ai progetti, alle attività pianificate e alla voce con video. Le chat di tutti i giorni sono illimitate nei limiti dell'uso corretto, mentre Codex e il lavoro degli agenti si misurano su finestre di cinque ore. Non c'è uno sconto annuale, e il piano più economico, ChatGPT Go (8 €), può mostrare pubblicità.",
+      text: "Plus dà accesso a GPT-6.3 di OpenAI, alla creazione di immagini, alla ricerca approfondita, a Codex per programmare (sul web, nel terminale, nell'IDE e su iOS), ai GPT personalizzati, ai progetti, alle attività pianificate e alla voce con video. Le chat di tutti i giorni sono illimitate nei limiti dell'uso corretto, mentre Codex e il lavoro degli agenti si misurano su finestre di cinque ore. Non c'è uno sconto annuale, e il piano più economico, ChatGPT Go (8 €), può mostrare pubblicità.",
     },
     {
       title: 'Claude Pro: documenti lunghi e codice',
@@ -327,7 +327,7 @@ const es: CompareContent = {
     'Precios en euros, límites y funciones de Claude Pro, ChatGPT Plus y Google AI Pro comparados con las páginas oficiales, y cómo elegir el adecuado para escribir, programar e investigar.',
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: ¿qué suscripción de IA elegir?',
   checked:
-    'Precios para España y funciones comprobados en las páginas oficiales el 20 de noviembre de 2026. En otros países, también en Latinoamérica, los precios son distintos. Los planes cambian a menudo: las fuentes están al final de la página.',
+    'Precios para España y funciones comprobados en las páginas oficiales el 15 de diciembre de 2026. En otros países, también en Latinoamérica, los precios son distintos. Los planes cambian a menudo: las fuentes están al final de la página.',
   lead:
     'Los tres planes cuestan casi lo mismo: 23 € al mes ChatGPT Plus, 21,99 € Google AI Pro (el plan de Gemini) y 18 € más IVA Claude Pro, es decir, 21,78 € con el IVA del 21 %. Lo que cambia es lo que incluye el precio: generación de imágenes y vídeo, herramientas para programar, almacenamiento y cómo funcionan los límites de uso. Esto es lo que incluye cada uno, y cómo saber cuál responde mejor a *tus* preguntas antes de pagar.',
   glanceTitle: 'De un vistazo',
@@ -354,9 +354,9 @@ const es: CompareContent = {
     {
       label: 'Modelos',
       values: [
-        'Modelos de razonamiento GPT-6 (GPT-6.1 Sol, GPT-6 Astra…) y GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable solo con créditos de pago)',
-        'Gemini 4 Neon y Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen y Gemini 4 Carbon',
       ],
     },
     {
@@ -391,7 +391,7 @@ const es: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: el conjunto de herramientas más amplio',
-      text: 'Plus da acceso a los modelos de razonamiento GPT-6 de OpenAI, creación de imágenes, investigación a fondo, Codex para programar (en la web, en el terminal, en tu IDE y en iOS), GPT personalizados, proyectos, tareas programadas y voz con vídeo. Los chats diarios son ilimitados con un uso razonable, mientras que Codex y el trabajo de los agentes se miden en ventanas de cinco horas. No hay descuento anual, y el plan más barato, ChatGPT Go (8 €), puede mostrar anuncios.',
+      text: 'Plus da acceso a GPT-6.3 de OpenAI, creación de imágenes, investigación a fondo, Codex para programar (en la web, en el terminal, en tu IDE y en iOS), GPT personalizados, proyectos, tareas programadas y voz con vídeo. Los chats diarios son ilimitados con un uso razonable, mientras que Codex y el trabajo de los agentes se miden en ventanas de cinco horas. No hay descuento anual, y el plan más barato, ChatGPT Go (8 €), puede mostrar anuncios.',
     },
     {
       title: 'Claude Pro: documentos largos y código',
@@ -455,7 +455,7 @@ const fr: CompareContent = {
     "Prix en euros, limites et fonctions de Claude Pro, ChatGPT Plus et Google AI Pro comparés à partir des pages officielles, et comment choisir le bon pour écrire, coder et faire des recherches.",
   title: 'Claude Pro vs ChatGPT Plus vs Gemini : quel abonnement IA choisir ?',
   checked:
-    'Prix pour la France et fonctions vérifiés sur les pages officielles le 20 novembre 2026. Les offres changent souvent : les sources sont en bas de la page.',
+    'Prix pour la France et fonctions vérifiés sur les pages officielles le 15 décembre 2026. Les offres changent souvent : les sources sont en bas de la page.',
   lead:
     "Les trois offres coûtent presque la même chose : 23 € par mois pour ChatGPT Plus, 21,99 € pour Google AI Pro (l'offre Gemini) et 18 € HT pour Claude Pro, soit 21,60 € TTC avec une TVA à 20 %. Ce qui change, c'est ce qui est inclus : génération d'images et de vidéos, outils pour coder, stockage et fonctionnement des limites d'utilisation. Voici ce que comprend chacune, et comment savoir laquelle répond le mieux à *vos* questions avant de payer.",
   glanceTitle: "En un coup d'œil",
@@ -482,9 +482,9 @@ const fr: CompareContent = {
     {
       label: 'Modèles',
       values: [
-        'Modèles de raisonnement GPT-6 (GPT-6.1 Sol, GPT-6 Astra…) et GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable seulement avec des crédits payants)',
-        'Gemini 4 Neon et Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen et Gemini 4 Carbon',
       ],
     },
     {
@@ -519,7 +519,7 @@ const fr: CompareContent = {
   sections: [
     {
       title: "ChatGPT Plus : la palette d'outils la plus large",
-      text: "Plus donne accès aux modèles de raisonnement GPT-6 d'OpenAI, à la création d'images, à la recherche approfondie, à Codex pour coder (sur le web, dans le terminal, dans votre IDE et sur iOS), aux GPT personnalisés, aux projets, aux tâches planifiées et à la voix avec vidéo. Les discussions quotidiennes sont illimitées dans le cadre d'un usage raisonnable, tandis que Codex et le travail des agents sont mesurés par tranches de cinq heures. Il n'y a pas de remise annuelle, et l'offre moins chère, ChatGPT Go (8 €), peut afficher des publicités.",
+      text: "Plus donne accès à GPT-6.3 d'OpenAI, à la création d'images, à la recherche approfondie, à Codex pour coder (sur le web, dans le terminal, dans votre IDE et sur iOS), aux GPT personnalisés, aux projets, aux tâches planifiées et à la voix avec vidéo. Les discussions quotidiennes sont illimitées dans le cadre d'un usage raisonnable, tandis que Codex et le travail des agents sont mesurés par tranches de cinq heures. Il n'y a pas de remise annuelle, et l'offre moins chère, ChatGPT Go (8 €), peut afficher des publicités.",
     },
     {
       title: 'Claude Pro : longs documents et code',
@@ -583,7 +583,7 @@ const de: CompareContent = {
     'Preise in Euro, Limits und Funktionen von Claude Pro, ChatGPT Plus und Google AI Pro im Vergleich, geprüft auf den offiziellen Seiten, und wie Sie das passende Abo zum Schreiben, Programmieren und Recherchieren finden.',
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: Welches KI-Abo passt zu Ihnen?',
   checked:
-    'Preise für Deutschland und Funktionen am 20. November 2026 auf den offiziellen Seiten geprüft. Die Tarife ändern sich oft: Die Quellen stehen am Ende der Seite.',
+    'Preise für Deutschland und Funktionen am 15. Dezember 2026 auf den offiziellen Seiten geprüft. Die Tarife ändern sich oft: Die Quellen stehen am Ende der Seite.',
   lead:
     'Die drei Abos kosten fast gleich viel: 23 € im Monat für ChatGPT Plus, 21,99 € für Google AI Pro (das Gemini-Abo) und 18 € zzgl. MwSt. für Claude Pro, also 21,42 € mit 19 % MwSt. Der Unterschied liegt darin, was im Preis steckt: Bild- und Videoerstellung, Werkzeuge zum Programmieren, Speicherplatz und wie die Nutzungslimits funktionieren. Hier steht, was jedes Abo enthält und wie Sie vor dem Bezahlen herausfinden, welches *Ihre* Fragen am besten beantwortet.',
   glanceTitle: 'Auf einen Blick',
@@ -613,9 +613,9 @@ const de: CompareContent = {
     {
       label: 'Modelle',
       values: [
-        'GPT-6-Reasoning-Modelle (GPT-6.1 Sol, GPT-6 Astra…) und GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable nur mit bezahlten Credits)',
-        'Gemini 4 Neon und Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen und Gemini 4 Carbon',
       ],
     },
     {
@@ -650,7 +650,7 @@ const de: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: die größte Auswahl an Werkzeugen',
-      text: 'Plus bietet Zugang zu den GPT-6-Reasoning-Modellen von OpenAI, Bilderstellung, Deep Research, Codex zum Programmieren (im Web, im Terminal, in Ihrer IDE und auf iOS), eigenen GPTs, Projekten, geplanten Aufgaben und Sprache mit Video. Alltägliche Chats sind im Rahmen fairer Nutzung unbegrenzt, während Codex und die Arbeit von Agenten in Fenstern von fünf Stunden gemessen werden. Einen Jahresrabatt gibt es nicht, und das günstigere ChatGPT Go (8 €) kann Werbung zeigen.',
+      text: 'Plus bietet Zugang zu GPT-6.3 von OpenAI, Bilderstellung, Deep Research, Codex zum Programmieren (im Web, im Terminal, in Ihrer IDE und auf iOS), eigenen GPTs, Projekten, geplanten Aufgaben und Sprache mit Video. Alltägliche Chats sind im Rahmen fairer Nutzung unbegrenzt, während Codex und die Arbeit von Agenten in Fenstern von fünf Stunden gemessen werden. Einen Jahresrabatt gibt es nicht, und das günstigere ChatGPT Go (8 €) kann Werbung zeigen.',
     },
     {
       title: 'Claude Pro: lange Dokumente und Code',
@@ -714,7 +714,7 @@ const pt: CompareContent = {
     'Preços em reais, limites e recursos do Claude Pro, ChatGPT Plus e Google AI Pro lado a lado, conferidos nas páginas oficiais, e como escolher o certo para escrever, programar e pesquisar.',
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: qual assinatura de IA escolher?',
   checked:
-    'Preços para o Brasil e recursos conferidos nas páginas oficiais em 20 de novembro de 2026. Em Portugal e em outros países os preços são diferentes. Os planos mudam com frequência: as fontes estão no fim da página.',
+    'Preços para o Brasil e recursos conferidos nas páginas oficiais em 15 de dezembro de 2026. Em Portugal e em outros países os preços são diferentes. Os planos mudam com frequência: as fontes estão no fim da página.',
   lead:
     'Os três planos custam quase o mesmo: R$ 96,99 por mês o Google AI Pro (o plano do Gemini), R$ 99,90 o ChatGPT Plus e R$ 110 o Claude Pro. O que muda é o que vem junto: geração de imagens e vídeos, ferramentas de programação, armazenamento e como funcionam os limites de uso. Veja o que cada um inclui e como descobrir qual responde melhor às *suas* perguntas antes de pagar.',
   glanceTitle: 'Resumo',
@@ -741,9 +741,9 @@ const pt: CompareContent = {
     {
       label: 'Modelos',
       values: [
-        'Modelos de raciocínio GPT-6 (GPT-6.1 Sol, GPT-6 Astra…) e GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable só com créditos pagos)',
-        'Gemini 4 Neon e Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen e Gemini 4 Carbon',
       ],
     },
     {
@@ -783,7 +783,7 @@ const pt: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: o maior conjunto de ferramentas',
-      text: 'O Plus dá acesso aos modelos de raciocínio GPT-6 da OpenAI, criação de imagens, pesquisa aprofundada, Codex para programar (na web, no terminal, no seu IDE e no iOS), GPTs personalizados, projetos, tarefas agendadas e voz com vídeo. As conversas do dia a dia são ilimitadas dentro do uso justo, enquanto o Codex e o trabalho de agentes são medidos em janelas de cinco horas. Não há desconto anual, e o plano mais barato, ChatGPT Go (R$ 39,99), pode mostrar anúncios.',
+      text: 'O Plus dá acesso ao GPT-6.3 da OpenAI, criação de imagens, pesquisa aprofundada, Codex para programar (na web, no terminal, no seu IDE e no iOS), GPTs personalizados, projetos, tarefas agendadas e voz com vídeo. As conversas do dia a dia são ilimitadas dentro do uso justo, enquanto o Codex e o trabalho de agentes são medidos em janelas de cinco horas. Não há desconto anual, e o plano mais barato, ChatGPT Go (R$ 39,99), pode mostrar anúncios.',
     },
     {
       title: 'Claude Pro: documentos longos e código',
@@ -847,7 +847,7 @@ const tr: CompareContent = {
     "Claude Pro, ChatGPT Plus ve Google AI Pro'nun Türkiye fiyatları, limitleri ve özellikleri resmi sayfalardan kontrol edilerek yan yana; yazı, kod ve araştırma için doğru olanı nasıl seçersiniz.",
   title: 'Claude Pro vs ChatGPT Plus vs Gemini: Hangi yapay zeka aboneliğini seçmeli?',
   checked:
-    "Türkiye fiyatları ve özellikler 20 Kasım 2026'da resmi sayfalardan kontrol edildi. Planlar sık değişir: kaynaklar sayfanın sonunda.",
+    "Türkiye fiyatları ve özellikler 15 Aralık 2026'da resmi sayfalardan kontrol edildi. Planlar sık değişir: kaynaklar sayfanın sonunda.",
   lead:
     "Türkiye'de Google AI Pro (Gemini planı) aylık ₺869,99; ChatGPT Plus ve Claude Pro ise dolarla ücretlendirilir ve ikisi de aylık $20. Asıl fark fiyata dahil olanlarda: görsel ve video üretimi, kod araçları, depolama alanı ve kullanım limitlerinin işleyişi. Her birinin neler sunduğunu ve ödeme yapmadan önce *sizin* sorularınıza hangisinin en iyi cevabı verdiğini nasıl anlayacağınızı aşağıda bulabilirsiniz.",
   glanceTitle: 'Bir bakışta',
@@ -874,9 +874,9 @@ const tr: CompareContent = {
     {
       label: 'Modeller',
       values: [
-        'GPT-6 akıl yürütme modelleri (GPT-6.1 Sol, GPT-6 Astra…) ve GPT-5.6',
+        'GPT-6.3',
         'Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable yalnızca ücretli kredilerle)',
-        'Gemini 4 Neon ve Gemini 4 Hydrogen',
+        'Gemini 4 Neon, Gemini 4 Hydrogen ve Gemini 4 Carbon',
       ],
     },
     {
@@ -912,7 +912,7 @@ const tr: CompareContent = {
   sections: [
     {
       title: 'ChatGPT Plus: en geniş araç yelpazesi',
-      text: "Plus; OpenAI'ın GPT-6 akıl yürütme modellerine, görsel oluşturmaya, derin araştırmaya, kod yazmak için Codex'e (web'de, terminalde, IDE'nizde ve iOS'ta), özel GPT'lere, projelere, zamanlanmış görevlere ve görüntülü sesli sohbete erişim sağlar. Günlük sohbetler adil kullanım kapsamında sınırsızdır; Codex ve ajan çalışmaları ise beş saatlik dilimlerle ölçülür. Yıllık indirim yoktur ve daha ucuz olan ChatGPT Go ($6) reklam gösterebilir.",
+      text: "Plus; OpenAI'ın GPT-6.3 modeline, görsel oluşturmaya, derin araştırmaya, kod yazmak için Codex'e (web'de, terminalde, IDE'nizde ve iOS'ta), özel GPT'lere, projelere, zamanlanmış görevlere ve görüntülü sesli sohbete erişim sağlar. Günlük sohbetler adil kullanım kapsamında sınırsızdır; Codex ve ajan çalışmaları ise beş saatlik dilimlerle ölçülür. Yıllık indirim yoktur ve daha ucuz olan ChatGPT Go ($6) reklam gösterebilir.",
     },
     {
       title: 'Claude Pro: uzun belgeler ve kod',

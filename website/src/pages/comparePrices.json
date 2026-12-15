@@ -1,6 +1,6 @@
 {
  "_note": "The prices written today in compareContent.ts, one country per language. The quarterly price check (owner's Linux server, hostinger-siti-web/tools/oneprompt-prezzi) compares them with the official pages and, when something changed, updates this file, the page text and COMPARE_UPDATED in one commit. Edit by hand only together with the page, with the same date as COMPARE_UPDATED.",
- "aggiornata": "2026-11-20",
+ "aggiornata": "2026-12-15",
  "paesi": {
   "US": {
    "lingua": "en",
@@ -195,10 +195,7 @@
  },
  "nomi": {
   "chatgpt_plus": [
-   "GPT-6",
-   "GPT-6.1 Sol",
-   "GPT-6 Astra",
-   "GPT-5.6"
+   "GPT-6.3"
   ],
   "claude_volte": [
    "5x",
@@ -206,7 +203,8 @@
   ],
   "google_pro": [
    "Gemini 4 Neon",
-   "Gemini 4 Hydrogen"
+   "Gemini 4 Hydrogen",
+   "Gemini 4 Carbon"
   ]
  },
  "google_pro": {
