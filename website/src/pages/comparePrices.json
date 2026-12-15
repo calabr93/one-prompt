@@ -1,0 +1,217 @@
+{
+ "_note": "The prices written today in compareContent.ts, one country per language. The quarterly price check (owner's Linux server, hostinger-siti-web/tools/oneprompt-prezzi) compares them with the official pages and, when something changed, updates this file, the page text and COMPARE_UPDATED in one commit. Edit by hand only together with the page, with the same date as COMPARE_UPDATED.",
+ "aggiornata": "2026-11-20",
+ "paesi": {
+  "US": {
+   "lingua": "en",
+   "valute": {
+    "chatgpt": "USD",
+    "claude": "USD",
+    "google": "USD"
+   },
+   "chatgpt": {
+    "go": 8,
+    "plus": 20,
+    "prolite": 100,
+    "pro": 200,
+    "promax": 500
+   },
+   "claude": {
+    "pro_monthly": 20,
+    "pro_annual": 200,
+    "max_5x_monthly": 100,
+    "max_20x_monthly": 200
+   },
+   "google": {
+    "plus": 4.99,
+    "pro": 19.99,
+    "ultra_5x": 99.99,
+    "ultra_20x": 199.99,
+    "pro_annual": 199.99
+   }
+  },
+  "IT": {
+   "lingua": "it",
+   "valute": {
+    "chatgpt": "EUR",
+    "claude": "EUR",
+    "google": "EUR"
+   },
+   "chatgpt": {
+    "go": 8,
+    "plus": 23,
+    "prolite": 103,
+    "pro": 229,
+    "promax": 510
+   },
+   "claude": {
+    "pro_monthly": 18,
+    "pro_annual": 180,
+    "max_5x_monthly": 90,
+    "max_20x_monthly": 180
+   },
+   "google": {
+    "plus": 4.99,
+    "pro": 21.99,
+    "ultra_5x": 99.99,
+    "ultra_20x": 219.99
+   }
+  },
+  "ES": {
+   "lingua": "es",
+   "valute": {
+    "chatgpt": "EUR",
+    "claude": "EUR",
+    "google": "EUR"
+   },
+   "chatgpt": {
+    "go": 8,
+    "plus": 23,
+    "prolite": 103,
+    "pro": 229,
+    "promax": 510
+   },
+   "claude": {
+    "pro_monthly": 18,
+    "pro_annual": 180,
+    "max_5x_monthly": 90,
+    "max_20x_monthly": 180
+   },
+   "google": {
+    "plus": 4.99,
+    "pro": 21.99,
+    "ultra_5x": 99.99,
+    "ultra_20x": 219.99
+   }
+  },
+  "FR": {
+   "lingua": "fr",
+   "valute": {
+    "chatgpt": "EUR",
+    "claude": "EUR",
+    "google": "EUR"
+   },
+   "chatgpt": {
+    "go": 8,
+    "plus": 23,
+    "prolite": 103,
+    "pro": 229,
+    "promax": 510
+   },
+   "claude": {
+    "pro_monthly": 18,
+    "pro_annual": 180,
+    "max_5x_monthly": 90,
+    "max_20x_monthly": 180
+   },
+   "google": {
+    "plus": 4.99,
+    "pro": 21.99,
+    "ultra_5x": 99.99,
+    "ultra_20x": 219.99
+   }
+  },
+  "DE": {
+   "lingua": "de",
+   "valute": {
+    "chatgpt": "EUR",
+    "claude": "EUR",
+    "google": "EUR"
+   },
+   "chatgpt": {
+    "go": 8,
+    "plus": 23,
+    "prolite": 103,
+    "pro": 229,
+    "promax": 510
+   },
+   "claude": {
+    "pro_monthly": 18,
+    "pro_annual": 180,
+    "max_5x_monthly": 90,
+    "max_20x_monthly": 180
+   },
+   "google": {
+    "plus": 4.99,
+    "pro": 21.99,
+    "ultra_5x": 99.99,
+    "ultra_20x": 219.99
+   }
+  },
+  "BR": {
+   "lingua": "pt",
+   "valute": {
+    "chatgpt": "BRL",
+    "claude": "BRL",
+    "google": "BRL"
+   },
+   "chatgpt": {
+    "go": 39.99,
+    "plus": 99.9,
+    "prolite": 525,
+    "pro": 999.9,
+    "promax": 2600
+   },
+   "claude": {
+    "pro_monthly": 110,
+    "pro_annual": 1100,
+    "max_5x_monthly": 550,
+    "max_20x_monthly": 1100
+   },
+   "google": {
+    "plus": 24.99,
+    "pro": 96.99,
+    "ultra_5x": 779.9,
+    "ultra_20x": 999.9
+   }
+  },
+  "TR": {
+   "lingua": "tr",
+   "valute": {
+    "chatgpt": "USD",
+    "claude": "USD",
+    "google": "TRY"
+   },
+   "chatgpt": {
+    "go": 6,
+    "plus": 20,
+    "prolite": 120,
+    "pro": 200,
+    "promax": 600
+   },
+   "claude": {
+    "pro_monthly": 20,
+    "pro_annual": 200,
+    "max_5x_monthly": 100,
+    "max_20x_monthly": 200
+   },
+   "google": {
+    "plus": 199.99,
+    "pro": 869.99,
+    "ultra_5x": 4749.99,
+    "ultra_20x": 8999.99
+   }
+  }
+ },
+ "nomi": {
+  "chatgpt_plus": [
+   "GPT-6",
+   "GPT-6.1 Sol",
+   "GPT-6 Astra",
+   "GPT-5.6"
+  ],
+  "claude_volte": [
+   "5x",
+   "10x"
+  ],
+  "google_pro": [
+   "Gemini 4 Neon",
+   "Gemini 4 Hydrogen"
+  ]
+ },
+ "google_pro": {
+  "spazio": "5 TB",
+  "crediti_flow": 1000,
+  "youtube_lite": true
+ }
+}

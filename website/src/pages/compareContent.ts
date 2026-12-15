@@ -10,6 +10,8 @@
 // - Google AI: gemini.google/<cc>/subscriptions/ and one.google.com/intl/<lang_cc>/about/google-ai-plans/.
 //   Outside the US neither page shows a yearly price.
 // Plans change often: re-check every price and update COMPARE_UPDATED and each `checked` line together.
+// comparePrices.json holds the same prices: a quarterly check compares them with the official pages and, when
+// something changed, rewrites the sentences, the dates and comparePrices.json by itself, in one commit.
 import type { Lang } from '../routes';
 
 export const COMPARE_UPDATED = '2026-11-20';
