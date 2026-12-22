@@ -1,20 +1,21 @@
 {
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-12-22",
   "providers": {
     "chatgpt": {
-      "default": "gpt-6.1-sol",
+      "default": "gpt-6.2-sol",
       "models": [
-        { "id": "gpt-6.1-sol", "name": "GPT-6.1 Sol" },
-        { "id": "gpt-6-astra", "name": "GPT-6 Astra" },
+        { "id": "gpt-6.2-sol", "name": "GPT-6.2 Sol" },
+        { "id": "gpt-6.3-astra", "name": "GPT-6.3 Astra" },
+        { "id": "gpt-6.1-terra", "name": "GPT-6.1 Terra" },
         { "id": "gpt-6-luna", "name": "GPT-6 Luna" }
       ]
     },
     "claude": {
-      "default": "claude-sonnet-5-5",
+      "default": "claude-sonnet-5-6",
       "models": [
-        { "id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5" },
-        { "id": "claude-opus-5-5", "name": "Claude Opus 5.5" },
-        { "id": "claude-fable-5-1", "name": "Claude Fable 5.1" },
+        { "id": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6" },
+        { "id": "claude-opus-5-6", "name": "Claude Opus 5.6" },
+        { "id": "claude-fable-5-2", "name": "Claude Fable 5.2" },
         { "id": "claude-haiku-5-5", "name": "Claude Haiku 5.5" }
       ]
     },
@@ -22,7 +23,8 @@
       "default": "gemini-3.8-flash",
       "models": [
         { "id": "gemini-3.8-flash", "name": "Gemini 3.8 Flash" },
-        { "id": "gemini-4-argon", "name": "Gemini 4 Argon" },
+        { "id": "gemini-4-carbon", "name": "Gemini 4 Carbon" },
+        { "id": "gemini-4-neon", "name": "Gemini 4 Neon" },
         { "id": "gemini-3.5-flash-lite", "name": "Gemini 3.5 Flash-Lite" }
       ]
     }
