@@ -1861,6 +1861,9 @@ input:checked+.toggle-slider:before {
 .api-message {
   position: relative;
   animation: fadeIn 0.3s ease;
+  /* Long code lines and tables scroll on their own instead of widening the message */
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .api-message.system {
@@ -1964,6 +1967,9 @@ input:checked+.toggle-slider:before {
 }
 
 .api-message.markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   margin: 0.75em 0;
   width: 100%;

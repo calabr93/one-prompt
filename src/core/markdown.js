@@ -10,6 +10,41 @@
 // Logger alias
 const logger = window.OnePromptLogger || console;
 
+// Fenced blocks (closing fence may be missing if truncated) and inline code
+const CODE_PATTERN = /(^[^\S\n]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[^\S\n]*\2[`~]*[^\S\n]*$|$(?![\s\S]))|`[^`\n]+`)/gm;
+
+// OpenAI citation markers, e.g. "citeturn0search1turn0news2"
+const CITATION_PATTERN = /[\uE000-\uF8FF]*(?:cite[\uE000-\uF8FF]*)?turn\d+[a-z]+\d+[\uE000-\uF8FF]*/gi;
+
+/**
+ * Apply a text transformation to everything except code, which must stay untouched
+ * @param {string} text
+ * @param {(prose: string) => string} transform
+ * @returns {string}
+ */
+function mapOutsideCode(text, transform) {
+  let result = '';
+  let last = 0;
+  for (const match of text.matchAll(CODE_PATTERN)) {
+    result += transform(text.slice(last, match.index)) + match[0];
+    last = match.index + match[0].length;
+  }
+  return result + transform(text.slice(last));
+}
+
+function removeArtifacts(prose) {
+  return prose
+    .replace(CITATION_PATTERN, '')
+    // Remaining OpenAI internal special tokens (Unicode Private Use Area)
+    .replace(/[\uE000-\uF8FF]/g, '')
+    // Function call XML from Grok reasoning models
+    .replace(/<function_calls>[\s\S]*?<\/function_calls>/gi, '')
+    .replace(/<invoke[^>]*>[\s\S]*?<\/invoke>/gi, '')
+    .replace(/<parameters[^>]*>[\s\S]*?<\/parameters>/gi, '')
+    // Repeated spaces inside a line; line indentation is markdown syntax (nested lists)
+    .replace(/(\S)[^\S\n]{2,}(?=\S)/g, '$1 ');
+}
+
 /**
  * Clean AI response artifacts (citation markers, function call XML, etc.)
  * @param {string} text - Raw AI response text
@@ -34,32 +69,22 @@ export function cleanAIResponseText(text) {
     }
   }
 
-  // Remove OpenAI internal special tokens (Unicode Private Use Area)
-  cleaned = cleaned.replace(/[\uE000-\uF8FF]/g, '');
+  return mapOutsideCode(cleaned, removeArtifacts).trim();
+}
 
-  // First pass: remove full patterns like "citeturn0forecast0", "turn0search1"
-  cleaned = cleaned.replace(/(?:cite)?turn\d+(?:search|forecast|news|context|\w+)\d*/gi, '');
-
-  // Second pass: remove standalone "cite" that appears alone
-  cleaned = cleaned.replace(/\s*\.?\s*\bcite\b\s*/gi, ' ');
-
-  // Run multiple passes to catch any remaining concatenated markers
-  let prevLength = 0;
-  while (cleaned.length !== prevLength) {
-    prevLength = cleaned.length;
-    cleaned = cleaned.replace(/(?:cite)?turn\d+\w*\d*/gi, '');
-  }
-
-  // Remove function call XML from Grok reasoning models
-  cleaned = cleaned.replace(/<function_calls>[\s\S]*?<\/function_calls>/gi, '');
-  cleaned = cleaned.replace(/<invoke[^>]*>[\s\S]*?<\/invoke>/gi, '');
-  cleaned = cleaned.replace(/<parameters[^>]*>[\s\S]*?<\/parameters>/gi, '');
-
-  // Clean up multiple consecutive spaces (but NOT newlines - preserve markdown formatting)
-  cleaned = cleaned.replace(/[^\S\n]{2,}/g, ' ');
-  cleaned = cleaned.replace(/\.\s*\./g, '.');
-
-  return cleaned.trim();
+// Fix Gemini/Grok formatting issues
+function fixMarkdownSpacing(prose) {
+  return prose
+    // 1. Insert newline before ANY heading # that doesn't have one (Grok issue)
+    .replace(/([^\n#])(#{1,6}\s+[A-Z0-9])/g, '$1\n\n$2')
+    // 2. Insert newline after punctuation before headings
+    .replace(/([.!?])\s*(#{1,6}\s)/g, '$1\n\n$2')
+    // 3. Insert newline after punctuation before bold titles
+    .replace(/([.!?])\s*(\*\*[^*]+:\*\*)/g, '$1\n\n$2')
+    // 4. Bold text followed by single newline should have double newline
+    .replace(/(\*\*[^*]+\*\*)\n(?!\n)/g, '$1\n\n')
+    // 5. Headings followed by single newline should have double newline
+    .replace(/(#{1,6}\s+[^\n]+)\n(?!\n)/g, '$1\n\n');
 }
 
 /**
@@ -74,17 +99,7 @@ export function renderMarkdown(text) {
   // First, clean AI-specific artifacts
   let cleanedText = cleanAIResponseText(text);
 
-  // Fix Gemini/Grok formatting issues:
-  // 1. Insert newline before ANY heading # that doesn't have one (Grok issue)
-  cleanedText = cleanedText.replace(/([^\n])(#{1,6}\s+[A-Z0-9])/g, '$1\n\n$2');
-  // 2. Insert newline after punctuation before headings
-  cleanedText = cleanedText.replace(/([.!?])\s*(#{1,6}\s)/g, '$1\n\n$2');
-  // 3. Insert newline after punctuation before bold titles
-  cleanedText = cleanedText.replace(/([.!?])\s*(\*\*[^*]+:\*\*)/g, '$1\n\n$2');
-  // 4. Bold text followed by single newline should have double newline
-  cleanedText = cleanedText.replace(/(\*\*[^*]+\*\*)\n(?!\n)/g, '$1\n\n');
-  // 5. Headings followed by single newline should have double newline
-  cleanedText = cleanedText.replace(/(#{1,6}\s+[^\n]+)\n(?!\n)/g, '$1\n\n');
+  cleanedText = mapOutsideCode(cleanedText, fixMarkdownSpacing);
 
   // Check if marked is available
   if (typeof marked !== 'undefined') {
@@ -120,7 +135,7 @@ export function reCleanApiMessages() {
   document.querySelectorAll('.api-message.assistant.markdown-content').forEach(bubble => {
     const text = bubble.textContent || bubble.innerText;
 
-    if (text && (/(?:cite)?turn\d+/i.test(text) || /\bcite\b/i.test(text) || /[\uE000-\uF8FF]/.test(text))) {
+    if (text && (/turn\d+[a-z]+\d+/i.test(text) || /[\uE000-\uF8FF]/.test(text))) {
       const cleanedHtml = renderMarkdown(text);
       bubble.innerHTML = cleanedHtml;
 

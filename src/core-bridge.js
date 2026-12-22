@@ -263,7 +263,16 @@ const OnePromptCore = {
     if (data.content && data.content.length > 0) {
       const textBlocks = data.content.filter(block => block.type === 'text');
       if (textBlocks.length > 0) {
-        return textBlocks.map(b => b.text).join('\n');
+        // Citations split one sentence into several text blocks: join them as they are,
+        // and start a new paragraph only after a web search
+        let text = '';
+        let interrupted = false;
+        for (const block of data.content) {
+          if (block.type !== 'text') { interrupted = true; continue; }
+          text += (interrupted && text ? '\n\n' : '') + block.text;
+          interrupted = false;
+        }
+        return text;
       }
     }
     throw new Error('Invalid response from Anthropic');
@@ -298,7 +307,10 @@ const OnePromptCore = {
     if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
       throw new Error('Invalid response from Gemini');
     }
-    return data.candidates[0].content.parts[0].text;
+    const text = (data.candidates[0].content.parts || [])
+      .filter(part => part.text && !part.thought).map(part => part.text).join('');
+    if (!text) throw new Error('Empty response from Gemini');
+    return text;
   },
 
   /**
